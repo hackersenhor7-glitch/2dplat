@@ -98,6 +98,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92818094d16fd38428ed5eff85cd1dd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  destructTime: 0.1
+  destructTag: 0
+  objectPool: {fileID: 0}
+  splashEffect: {fileID: 2860770620947254498, guid: ce32754ecbaea3342842e4a46df1e61a, type: 3}
   pt: 0
   PickupEffect: {fileID: 5746382810402386754, guid: ce32754ecbaea3342842e4a46df1e61a, type: 3}
 --- !u!61 &8577905970109917546

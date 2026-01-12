@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7737238146049744554}
   - component: {fileID: 1182951565672295042}
   - component: {fileID: 1756884539125823558}
+  - component: {fileID: 2860770620947254498}
   m_Layer: 0
   m_Name: PickupEffect2
   m_TagString: Untagged
@@ -4888,3 +4889,19 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &2860770620947254498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746382810402386754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a67df81401afa3408d5e43f59e0a3e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  destructTime: 1.5
+  destructTag: 0
+  objectPool: {fileID: 0}
+  splashEffect: {fileID: 2860770620947254498}

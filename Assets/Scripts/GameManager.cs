@@ -2,15 +2,18 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
 
-    [SerializeField] private TMP_Text coinText;
+    //[SerializeField] private TMP_Text coinText;
 
     [SerializeField] private PlayerController playerController;
+    [SerializeField] private GameUi levelUi;
+    [SerializeField] private ObjectPool objectPool;
 
     private int coinCount = 0;
     private int gemCount = 0;
@@ -19,18 +22,16 @@ public class GameManager : MonoBehaviour
 
     //Level Complete
 
-    [SerializeField] GameObject levelCompletePanel;
-    [SerializeField] TMP_Text leveCompletePanelTitle;
-    [SerializeField] TMP_Text levelCompleteCoins;
+    // [SerializeField] GameObject levelCompletePanel;
+    // [SerializeField] TMP_Text leveCompletePanelTitle;
+    // [SerializeField] TMP_Text levelCompleteCoins;
 
 
 
 
-   
+
     private int totalCoins = 0;
-  
-
-
+    [SerializeField] List<pickup> pickups = new List<pickup>();
 
     private void Awake()
     {
@@ -60,8 +61,9 @@ public class GameManager : MonoBehaviour
 
     private void UpdateGUI()
     {
-        coinText.text = coinCount.ToString();
-  
+        //coinText.text = coinCount.ToString();
+        levelUi.UpdateCoinCount(coinCount);
+
     }
 
     public void Death()
@@ -86,38 +88,40 @@ public class GameManager : MonoBehaviour
             Debug.Log("Died");
         }
     }
- 
+
     public void FindTotalPickups()
     {
 
-        pickup[] pickups = GameObject.FindObjectsOfType<pickup>();
-
+        // pickup[] pickups = GameObject.FindObjectsOfType<pickup>();
+        // var totalPickUps = 
         foreach (pickup pickupObject in pickups)
         {
             if (pickupObject.pt == pickup.pickupType.coin)
             {
                 totalCoins += 1;
             }
-           
+
         }
-
-
-      
     }
+
+    public void AddPickupToList(pickup pickupObject)
+    {
+        pickups.Add(pickupObject);
+    }
+
+    public void RemovePickupFromList(pickup pickupObject)
+    {
+        pickups.Remove(pickupObject);
+    }
+
     public void LevelComplete()
     {
-       
-
-
-        levelCompletePanel.SetActive(true);
-        leveCompletePanelTitle.text = "LEVEL COMPLETE";
-
-
-
-        levelCompleteCoins.text = "COINS COLLECTED: "+ coinCount.ToString() +" / " + totalCoins.ToString();
- 
+        levelUi.ShowLevelComplete(coinCount, totalCoins);
+        // levelCompletePanel.SetActive(true);
+        // leveCompletePanelTitle.text = "LEVEL COMPLETE";
+        // levelCompleteCoins.text = "COINS COLLECTED: "+ coinCount.ToString() +" / " + totalCoins.ToString();
     }
-   
+
     public IEnumerator DeathCoroutine()
     {
         yield return new WaitForSeconds(1f);
@@ -131,8 +135,13 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene(1);
 
-            
+
         }
+    }
+
+    public ObjectPool GetObjectPool()
+    {
+        return objectPool;
     }
 
 }
