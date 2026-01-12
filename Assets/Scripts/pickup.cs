@@ -2,12 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class pickup : MonoBehaviour
+public class pickup : Destructable
 {
     public enum pickupType { coin,gem,health}
 
     public pickupType pt;
-    [SerializeField] GameObject PickupEffect;
+    //[SerializeField] GameObject PickupEffect;
+
+    void Start()
+    {
+        RegisterPickup();
+        objectPool = GameManager.instance.GetObjectPool();
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -16,10 +22,16 @@ public class pickup : MonoBehaviour
             if(collision.gameObject.tag == "Player")
             {
                 GameManager.instance.IncrementCoinCount();
-           
-                Instantiate(PickupEffect, transform.position, Quaternion.identity);
 
-                Destroy(this.gameObject,0.2f);
+                var destructEffect = objectPool.SpawnFromPool(PoolTag.DestructableEffect, transform.position, Quaternion.identity);
+                var destructComponenet = destructEffect.GetComponent<Destructable>();
+                destructComponenet.ObjectPool = objectPool;
+                destructComponenet.StartDestructCountdown();
+
+                StartDestructCountdown(); // return it to the pull
+                // Instantiate(PickupEffect, transform.position, Quaternion.identity);
+
+                // Destroy(this.gameObject,0.2f);
                 
             }
             
@@ -31,12 +43,17 @@ public class pickup : MonoBehaviour
             {
                 GameManager.instance.IncrementGemCount();
             
-                Instantiate(PickupEffect, transform.position, Quaternion.identity);
+                // Instantiate(PickupEffect, transform.position, Quaternion.identity);
 
-                Destroy(this.gameObject, 0.2f);
+               // StartDestructCountdown();
 
             }
 
         }
+    }
+
+    public void RegisterPickup()
+    {
+        GameManager.instance.AddPickupToList(this);
     }
 }
